@@ -1,0 +1,235 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Admin dashboard for JOELKEVF BOOKSHOP management">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-container">
+            <div class="admin-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ADMIN PANEL</span>
+            </div>
+            
+            <div class="admin-nav">
+                <a href="{% url 'admin_dashboard' %}" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span data-translate="dashboard">Dashboard</span>
+                </a>
+                <a href="{% url 'manage_products' %}" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span data-translate="products">Products</span>
+                </a>
+                <a href="/" class="nav-item" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span data-translate="viewSite">View Site</span>
+                </a>
+            </div>
+            
+            <div class="admin-user">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                    <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ admin_name }}</span>
+                </div>
+                <button class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-translate="logout">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-container">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1 class="welcome-title">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-translate="welcomeAdmin">Welcome to Admin Dashboard</span>
+                </h1>
+                <p class="welcome-subtitle" data-translate="adminSubtitle">
+                    Manage your bookshop efficiently with our comprehensive admin tools
+                </p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ total_products }}</h3>
+                        <p class="stat-label" data-translate="totalProducts">Total Products</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon available">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ available_products }}</h3>
+                        <p class="stat-label" data-translate="availableProducts">Available Products</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon hidden">
+                        <i class="fas fa-eye-slash"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ hidden_products }}</h3>
+                        <p class="stat-label" data-translate="hiddenProducts">Hidden Products</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon orders">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ total_orders }}</h3>
+                        <p class="stat-label" data-translate="totalOrders">Total Orders</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ total_customers }}</h3>
+                        <p class="stat-label">Total Customers</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number">{{ total_revenue }} FCFA</h3>
+                        <p class="stat-label">Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    <span data-translate="quickActions">Quick Actions</span>
+                </h2>
+                
+                <div class="actions-grid">
+                    <a href="{% url 'add_product' %}" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h3 data-translate="addProduct">Add New Product</h3>
+                        <p data-translate="addProductDesc">Add books and accessories to your inventory</p>
+                    </a>
+                    
+                    <a href="{% url 'manage_products' %}" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3 data-translate="manageProducts">Manage Products</h3>
+                        <p data-translate="manageProductsDesc">Edit, hide, or remove existing products</p>
+                    </a>
+                    
+                    <a href="{% url 'view_orders' %}" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-list-alt"></i>
+                        </div>
+                        <h3 data-translate="viewOrders">View Orders</h3>
+                        <p data-translate="viewOrdersDesc">Check pending and completed orders</p>
+                    </a>
+                    
+                    <a href="{% url 'admin_profile' %}" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h3>Admin Profile</h3>
+                        <p>View and manage admin account information</p>
+                    </a>
+                    
+                    <a href="{% url 'change_password' %}" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>Change Password</h3>
+                        <p>Update your admin account password</p>
+                    </a>
+                    
+                    <a href="/" class="action-card" target="_blank">
+                        <div class="action-icon">
+                            <i class="fas fa-external-link-alt"></i>
+                        </div>
+                        <h3 data-translate="previewSite">Preview Site</h3>
+                        <p data-translate="previewSiteDesc">View your bookshop as customers see it</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="recent-activity">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i>
+                    <span data-translate="recentActivity">Recent Activity</span>
+                </h2>
+                
+                <div class="activity-list">
+                    {% for activity in activities %}
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                {% if activity.type == 'product_added' %}
+                                    <i class="fas fa-plus text-success"></i>
+                                {% elif activity.type == 'product_updated' %}
+                                    <i class="fas fa-edit text-warning"></i>
+                                {% elif activity.type == 'order' %}
+                                    <i class="fas fa-shopping-cart text-info"></i>
+                                {% else %}
+                                    <i class="fas fa-info-circle"></i>
+                                {% endif %}
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>{{ activity.type|title }}:</strong> {{ activity.description }}</p>
+                                <span class="activity-time">{{ activity.activity_time }}</span>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <p>No recent activity.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/admin.js' %}"></script>
+</body>
+</html>

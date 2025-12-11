@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Login to your JOELKEVF BOOKSHOP account to access your orders, wishlist, and personalized recommendations.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><text y=\'.9em\' font-size=\'90\'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .login-container {
+            min-height: calc(100vh - 160px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background-light);
+            padding: 2rem 0;
+        }
+        
+        .login-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .login-form-section {
+            padding: 3rem;
+        }
+        
+        .login-info-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            color: var(--white);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .login-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .login-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+        
+        .form-input-group {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .password-toggle:hover {
+            color: var(--primary-green);
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+        
+        .forgot-link {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Password Reset Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0.5rem;
+        }
+        
+        .modal-close:hover {
+            color: var(--text-dark);
+        }
+        
+        .modal-title {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .modal-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        
+        .reset-method {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .method-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .method-btn.active {
+            border-color: var(--primary-green);
+            background: var(--background-light);
+        }
+        
+        .method-btn:hover {
+            border-color: var(--light-green);
+        }
+        
+        .reset-code-section {
+            display: none;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .reset-code-section.active {
+            display: block;
+        }
+        
+        .verification-code {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            background: var(--background-light);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            letter-spacing: 0.5rem;
+        }
+        
+        .new-password-section {
+            display: none;
+        }
+        
+        .new-password-section.active {
+            display: block;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-green);
+        }
+        
+        .forgot-link {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+        
+        .login-btn:disabled {
+            background: var(--gray-medium);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: var(--text-light);
+        }
+        
+        .divider::before {
+            content: \'\';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-medium);
+        }
+        
+        .divider span {
+            background: var(--white);
+            padding: 0 1rem;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+        
+        .social-btn:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+        
+        .register-link {
+            text-align: center;
+            color: var(--text-light);
+        }
+        
+        .register-link a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .info-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .login-card {
+                grid-template-columns: 1fr;
+                margin: 1rem;
+            }
+            
+            .login-form-section,
+            .login-info-section {
+                padding: 2rem;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                JOELKEVF BOOKSHOP
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="boutique.html" data-translate="shop">Shop</a>
+                <a href="panier.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Cart</span>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" data-translate="contact">Contact</a>
+                <a href="a-propos.html" data-translate="about">About</a>
+                <a href="connexion.html" data-translate="login" style="background: rgba(255,255,255,0.2); border-radius: 5px;">Login</a>
+            </nav>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- Login Form Section -->
+                <div class="login-form-section">
+                    <h1 class="login-title">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span data-translate="login">Login</span>
+                    </h1>
+                    <p class="login-subtitle">Welcome back! Please sign in to your account.</p>
+                    
+                    <form id="login-form" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" data-translate="email">Email Address</label>
+                            <div class="form-input-group">
+                                <i class="fas fa-envelope form-icon"></i>
+                                <input type="email" class="form-input" name="email" required placeholder="Enter your email">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" data-translate="password">Password</label>
+                            <div class="form-input-group">
+                                <i class="fas fa-lock form-icon"></i>
+                                <input type="password" class="form-input" name="password" id="password" required placeholder="Enter your password">
+                                <button type="button" class="password-toggle" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="password-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="remember-forgot">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link" onclick="openForgotPasswordModal()">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span data-translate="login">Sign In</span>
+                        </button>
+                    </form>
+                    
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <a href="#" class="social-btn" onclick="socialLogin(\'google\')">
+                            <i class="fab fa-google" style="color: #db4437;"></i>
+                            Google
+                        </a>
+                        <a href="#" class="social-btn" onclick="socialLogin(\'facebook\')">
+                            <i class="fab fa-facebook" style="color: #4267B2;"></i>
+                            Facebook
+                        </a>
+                    </div>
+                    
+                    <div class="register-link">
+                        Don't have an account? <a href="inscription.html" data-translate="register">Sign up here</a>
+                    </div>
+                </div>
+                
+                <!-- Info Section -->
+                <div class="login-info-section">
+                    <h2 style="margin-bottom: 1rem;">Welcome to JOELKEVF BOOKSHOP</h2>
+                    <p style="margin-bottom: 2rem; opacity: 0.9;">
+                        Join our community of book lovers and enjoy exclusive benefits
+                    </p>
+                    
+                    <div class="info-feature">
+                        <div class="info-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div>
+                            <h4>Easy Shopping</h4>
+                            <p>Browse and purchase books with ease</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-feature">
+                        <div class="info-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4>Wishlist</h4>
+                            <p>Save your favorite books for later</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-feature">
+                        <div class="info-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h4>Order Tracking</h4>
+                            <p>Track your orders in real-time</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-feature">
+                        <div class="info-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4>Recommendations</h4>
+                            <p>Get personalized book suggestions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Password Reset Modal -->
+    <div class="modal-overlay" id="forgotPasswordModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeForgotPasswordModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="modal-title">
+                <i class="fas fa-key"></i>
+                Reset Password
+            </h2>
+            <p class="modal-subtitle">Choose how you'd like to receive your reset code</p>
+            
+            <!-- Step 1: Choose Reset Method -->
+            <div id="step1" class="reset-step">
+                <div class="reset-method">
+                    <button class="method-btn active" onclick="selectResetMethod('email')" id="emailMethod">
+                        <i class="fas fa-envelope" style="display: block; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary-green);"></i>
+                        <strong>Email</strong>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--text-light);">Send code to email</p>
+                    </button>
+                    <button class="method-btn" onclick="selectResetMethod('sms')" id="smsMethod">
+                        <i class="fas fa-sms" style="display: block; font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary-green);"></i>
+                        <strong>SMS</strong>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem; color: var(--text-light);">Send code to phone</p>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" id="contactLabel">Email Address</label>
+                    <div class="form-input-group">
+                        <i class="fas fa-envelope form-icon" id="contactIcon"></i>
+                        <input type="text" class="form-input" id="contactInput" placeholder="Enter your email address" required>
+                    </div>
+                </div>
+                
+                <button type="button" class="login-btn" onclick="sendResetCode()">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Reset Code
+                </button>
+            </div>
+            
+            <!-- Step 2: Enter Reset Code -->
+            <div id="step2" class="reset-step" style="display: none;">
+                <div class="reset-code-section">
+                    <h3>Verification Code Sent!</h3>
+                    <p>We've sent a reset code to your <span id="sentTo"></span></p>
+                    <div class="verification-code" id="generatedCode">123456</div>
+                    <p style="color: var(--text-light); font-size: 0.9rem;">Enter this code below to continue</p>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Enter Reset Code</label>
+                    <div class="form-input-group">
+                        <i class="fas fa-key form-icon"></i>
+                        <input type="text" class="form-input" id="resetCodeInput" placeholder="Enter 6-digit code" maxlength="6" required>
+                    </div>
+                </div>
+                
+                <button type="button" class="login-btn" onclick="verifyResetCode()">
+                    <i class="fas fa-check"></i>
+                    Verify Code
+                </button>
+                
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" onclick="sendResetCode()" style="color: var(--primary-green); text-decoration: none; font-size: 0.9rem;">
+                        Didn't receive the code? Resend
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Step 3: Set New Password -->
+            <div id="step3" class="reset-step" style="display: none;">
+                <h3 style="color: var(--primary-green); margin-bottom: 1rem;">Set New Password</h3>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Create a strong password for your account</p>
+                
+                <div class="form-group">
+                    <label class="form-label">New Password</label>
+                    <div class="form-input-group">
+                        <i class="fas fa-lock form-icon"></i>
+                        <input type="password" class="form-input" id="newPassword" placeholder="Enter new password" required>
+                        <button type="button" class="password-toggle" onclick="toggleNewPassword()">
+                            <i class="fas fa-eye" id="newPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="form-input-group">
+                        <i class="fas fa-lock form-icon"></i>
+                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm new password" required>
+                        <button type="button" class="password-toggle" onclick="toggleConfirmPassword()">
+                            <i class="fas fa-eye" id="confirmPasswordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="button" class="login-btn" onclick="resetPassword()">
+                    <i class="fas fa-save"></i>
+                    Update Password
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JOELKEVF BOOKSHOP</h3>
+                    <p>Your premier destination for quality books in Bamenda. We offer a wide selection of French and English books for all ages and academic levels.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="quickLinks">Quick Links</h3>
+                    <p><a href="index.html" data-translate="home">Home</a></p>
+                    <p><a href="boutique.html" data-translate="shop">Shop</a></p>
+                    <p><a href="a-propos.html" data-translate="about">About Us</a></p>
+                    <p><a href="contact.html" data-translate="contact">Contact</a></p>
+                    <p><a href="connexion.html" data-translate="login">Login</a></p>
+                    <p><a href="inscription.html" data-translate="register">Register</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <p><a href="boutique.html?category=textbooks" data-translate="textbooks">Textbooks</a></p>
+                    <p><a href="boutique.html?category=novels" data-translate="novels">Novels</a></p>
+                    <p><a href="boutique.html?category=academic" data-translate="academic">Academic Books</a></p>
+                    <p><a href="boutique.html?category=children" data-translate="children">Children Books</a></p>
+                    <p><a href="boutique.html?category=accessories" data-translate="accessories">Accessories</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="contactInfo">Contact Information</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="address">Commercial Avenue, Bamenda, Cameroon</span>
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-translate="whatsapp">WhatsApp</span>: +237 673 070 318
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        Email: joeldjumo@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Mon-Sat: 8:00 AM - 5:00 PM
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">© 2025 JOELKEVF BOOKSHOP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        let currentResetMethod = 'email';
+        let generatedResetCode = '';
+        let userContact = '';
+        
+        // Password reset functionality
+        function openForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.add('active');
+            resetModalToStep1();
+        }
+        
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').classList.remove('active');
+            resetModalToStep1();
+        }
+        
+        function resetModalToStep1() {
+            // Hide all steps
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('contactInput').value = '';
+            document.getElementById('resetCodeInput').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            // Reset method to email
+            selectResetMethod('email');
+        }
+        
+        function selectResetMethod(method) {
+            currentResetMethod = method;
+            
+            // Update button states
+            document.getElementById('emailMethod').classList.toggle('active', method === 'email');
+            document.getElementById('smsMethod').classList.toggle('active', method === 'sms');
+            
+            // Update form fields
+            const label = document.getElementById('contactLabel');
+            const icon = document.getElementById('contactIcon');
+            const input = document.getElementById('contactInput');
+            
+            if (method === 'email') {
+                label.textContent = 'Email Address';
+                icon.className = 'fas fa-envelope form-icon';
+                input.type = 'email';
+                input.placeholder = 'Enter your email address';
+            } else {
+                label.textContent = 'Phone Number';
+                icon.className = 'fas fa-phone form-icon';
+                input.type = 'tel';
+                input.placeholder = 'Enter your phone number';
+            }
+        }
+        
+        function sendResetCode() {
+            const contactInput = document.getElementById('contactInput');
+            const contact = contactInput.value.trim();
+            
+            if (!contact) {
+                alert('Please enter your ' + (currentResetMethod === 'email' ? 'email address' : 'phone number'));
+                return;
+            }
+            
+            // Validate input
+            if (currentResetMethod === 'email' && !isValidEmail(contact)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            if (currentResetMethod === 'sms' && !isValidPhone(contact)) {
+                alert('Please enter a valid phone number');
+                return;
+            }
+            
+            // Generate random 6-digit code
+            generatedResetCode = Math.floor(100000 + Math.random() * 900000).toString();
+            userContact = contact;
+            
+            // Update UI
+            document.getElementById('generatedCode').textContent = generatedResetCode;
+            document.getElementById('sentTo').textContent = currentResetMethod === 'email' ? 'email' : 'phone number';
+            
+            // Show step 2
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            
+            // Simulate sending code
+            showAlert(`Reset code sent to your ${currentResetMethod === 'email' ? 'email' : 'phone'}!`, 'success');
+        }
+        
+        function verifyResetCode() {
+            const enteredCode = document.getElementById('resetCodeInput').value.trim();
+            
+            if (!enteredCode) {
+                alert('Please enter the reset code');
+                return;
+            }
+            
+            if (enteredCode !== generatedResetCode) {
+                alert('Invalid reset code. Please try again.');
+                return;
+            }
+            
+            // Show step 3
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'block';
+            
+            showAlert('Code verified successfully!', 'success');
+        }
+        
+        function resetPassword() {
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!newPassword || !confirmPassword) {
+                alert('Please fill in both password fields');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Simulate password reset
+            showAlert('Password updated successfully! You can now login with your new password.', 'success');
+            
+            // Close modal and redirect to login
+            setTimeout(() => {
+                closeForgotPasswordModal();
+            }, 2000);
+        }
+        
+        // Utility functions
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        // Password toggle functions
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordEye = document.getElementById('password-eye');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordEye.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordEye.className = 'fas fa-eye';
+            }
+        }
+        
+        function toggleNewPassword() {
+            const passwordInput = document.getElementById('newPassword');
+            const passwordEye = document.getElementById('newPasswordEye');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordEye.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordEye.className = 'fas fa-eye';
+            }
+        }
+        
+        function toggleConfirmPassword() {
+            const passwordInput = document.getElementById('confirmPassword');
+            const passwordEye = document.getElementById('confirmPasswordEye');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordEye.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordEye.className = 'fas fa-eye';
+            }
+        }
+        
+        // Login form functionality
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            const remember = formData.get('remember');
+            
+            // Simulate login
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<div class="loading"></div> Signing in...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Simulate successful login
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', email.split('@')[0]); // Use email prefix as name
+                localStorage.setItem('userPhone', '+237 673 070 318'); // Default phone
+                
+                showAlert('Login successful! Welcome back.', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1500);
+            }, 2000);
+        }
+        
+        // Social login functionality
+        function socialLogin(provider) {
+            showAlert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login is not available yet.`, 'info');
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('forgotPasswordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeForgotPasswordModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

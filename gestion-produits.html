@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Manage products for JOELKEVF BOOKSHOP">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-container">
+            <div class="admin-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>ADMIN PANEL</span>
+            </div>
+            
+            <div class="admin-nav">
+                <a href="admin.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span data-translate="dashboard">Dashboard</span>
+                </a>
+                <a href="gestion-produits.html" class="nav-item active">
+                    <i class="fas fa-box"></i>
+                    <span data-translate="products">Products</span>
+                </a>
+                <a href="index.html" class="nav-item" target="_blank">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span data-translate="viewSite">View Site</span>
+                </a>
+            </div>
+            
+            <div class="admin-user">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                    <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-translate="logout">Logout</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <div class="admin-container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-box"></i>
+                    <span data-translate="productManagement">Product Management</span>
+                </h1>
+                <button class="btn btn-primary" onclick="showAddProductForm()">
+                    <i class="fas fa-plus"></i>
+                    <span data-translate="addProduct">Add Product</span>
+                </button>
+            </div>
+
+            <!-- Product Form Modal -->
+            <div id="productModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 id="modalTitle" data-translate="addProduct">Add Product</h2>
+                        <button class="modal-close" onclick="closeProductModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="productForm" onsubmit="handleProductSubmit(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" data-translate="productTitle">Product Title *</label>
+                                <input type="text" id="productTitle" name="title" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="author">Author *</label>
+                                <input type="text" id="productAuthor" name="author" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="genre">Genre</label> <!-- Added label for genre -->
+                                <select id="productGenre" name="genre" class="form-input">
+                                    <option value="">Select Genre</option>
+                                    <option value="fiction" data-translate="fiction">Fiction</option>
+                                    <option value="non-fiction" data-translate="nonFiction">Non-Fiction</option>
+                                    <option value="textbook" data-translate="textbook">Textbook</option>
+                                    <option value="novel" data-translate="novel">Novel</option>
+                                    <option value="academic" data-translate="academic">Academic</option>
+                                    <option value="children" data-translate="children">Children's Books</option>
+                                    <option value="biography" data-translate="biography">Biography</option>
+                                    <option value="history" data-translate="history">History</option>
+                                    <option value="science" data-translate="science">Science</option>
+                                    <option value="other" data-translate="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="price">Price (FCFA) *</label>
+                                <input type="number" id="productPrice" name="price" class="form-input" min="0" step="100" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" data-translate="description">Description</label>
+                            <textarea id="productDescription" name="description" class="form-textarea" rows="4" placeholder="Enter product description..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" data-translate="productImage">Product Image</label>
+                            <div class="file-upload-area" onclick="document.getElementById('productImage').click()">
+                                <div class="file-upload-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p data-translate="clickToUpload">Click to upload image</p>
+                                    <small data-translate="supportedFormats">Supported formats: JPG, PNG, GIF</small>
+                                </div>
+                                <input type="file" id="productImage" name="image" accept="image/*" style="display: none;" onchange="previewImage(this)">
+                            </div>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="productAvailable" name="available" checked>
+                                <span class="checkmark"></span>
+                                <span data-translate="productAvailable">Product Available</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeProductModal()">
+                                <span data-translate="cancel">Cancel</span>
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                <span id="submitBtnText" data-translate="addProduct">Add Product</span>
+                            </button>
+                        </div>
+                        
+                        <input type="hidden" id="productId" name="id">
+                    </form>
+                </div>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="filters-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="filterProducts()">
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="genreFilter" onchange="filterProducts()">
+                        <option value="">All Genres</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="textbook">Textbook</option>
+                        <option value="novel">Novel</option>
+                        <option value="academic">Academic</option>
+                        <option value="children">Children's Books</option>
+                        <option value="biography">Biography</option>
+                        <option value="history">History</option>
+                        <option value="science">Science</option>
+                        <option value="other">Other</option>
+                    </select>
+                    
+                    <select id="statusFilter" onchange="filterProducts()">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th data-translate="image">Image</th>
+                            <th data-translate="title">Title</th>
+                            <th data-translate="author">Author</th>
+                            <th data-translate="genre">Genre</th>
+                            <th data-translate="price">Price</th>
+                            <th data-translate="status">Status</th>
+                            <th data-translate="actions">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be loaded here dynamically -->
+                    </tbody>
+                </table>
+                
+                <div id="noProductsMessage" class="no-products" style="display: none;">
+                    <i class="fas fa-box-open"></i>
+                    <h3 data-translate="noProducts">No products found</h3>
+                    <p data-translate="noProductsDesc">Start by adding your first product to the inventory</p>
+                    <button class="btn btn-primary" onclick="showAddProductForm()">
+                        <i class="fas fa-plus"></i>
+                        <span data-translate="addFirstProduct">Add First Product</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirm Action</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Are you sure you want to perform this action?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeConfirmModal()">
+                    <span data-translate="cancel">Cancel</span>
+                </button>
+                <button id="confirmBtn" class="btn btn-danger">
+                    <span data-translate="confirm">Confirm</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+        // Initialize product management
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check authentication
+            if (!isAuthenticated()) {
+                window.location.href = 'connexion.html';
+                return;
+            }
+            
+            // Load products
+            loadProducts();
+        });
+    </script>
+</body>
+</html>
+

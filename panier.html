@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Review your selected books and accessories before checkout at JOELKEVF BOOKSHOP.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .cart-items {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .cart-summary {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: var(--background-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        
+        .item-details h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .item-price {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        .item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quantity-btn {
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .quantity-btn:hover {
+            background: var(--dark-green);
+        }
+        
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid var(--gray-medium);
+            border-radius: 5px;
+            padding: 0.3rem;
+        }
+        
+        .item-total {
+            font-weight: bold;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .remove-btn {
+            background: #ff4444;
+            color: var(--white);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .remove-btn:hover {
+            background: #cc0000;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--gray-medium);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+        }
+        
+        .summary-row.total {
+            border-top: 2px solid var(--gray-medium);
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .checkout-btn:hover {
+            background: var(--dark-green);
+        }
+        
+        .checkout-btn:disabled {
+            background: var(--gray-medium);
+            cursor: not-allowed;
+        }
+        
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+        
+        .promo-code {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-medium);
+        }
+        
+        .promo-input {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .promo-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 5px;
+        }
+        
+        .promo-btn {
+            background: var(--text-light);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .promo-btn:hover {
+            background: var(--primary-green);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+            
+            .item-quantity,
+            .item-total,
+            .remove-btn {
+                grid-column: 2;
+                justify-self: end;
+                margin-top: 0.5rem;
+            }
+            
+            .cart-summary {
+                position: static;
+            }
+        }
+        
+        /* Option Items Styling */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .option-item {
+            position: relative;
+            border: 2px solid var(--gray-medium);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+        
+        .option-item:hover {
+            border-color: var(--light-green);
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.2);
+        }
+        
+        .option-item input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .option-item input[type="radio"]:checked + label {
+            background: var(--background-light);
+        }
+        
+        .option-item.selected {
+            border-color: var(--primary-green);
+            background: var(--background-light);
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .option-item label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            width: 100%;
+            margin: 0;
+        }
+        
+        .option-content {
+            flex: 1;
+        }
+        
+        .option-title {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+        
+        .option-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .option-icon {
+            font-size: 1.5rem;
+            margin-left: 1rem;
+        }
+        
+        .option-item.selected .option-title {
+            color: var(--primary-green);
+        }
+        
+        /* Place Order Button */
+        .place-order-btn {
+            width: 100%;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 1.2rem;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .place-order-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .place-order-btn:disabled {
+            background: var(--gray-medium);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                JOELKEVF BOOKSHOP
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="boutique.html" data-translate="shop">Shop</a>
+                <a href="panier.html" class="cart-link" style="background: rgba(255,255,255,0.2); border-radius: 5px;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Cart</span>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" data-translate="contact">Contact</a>
+                <a href="a-propos.html" data-translate="about">About</a>
+                <a href="connexion.html" data-translate="login">Login</a>
+            </nav>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="section" style="padding: 2rem 0; background: var(--background-light);">
+            <div class="container">
+                <h1 class="section-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Shopping Cart</span>
+                </h1>
+                <p style="text-align: center; color: var(--text-light); font-size: 1.1rem;">
+                    Review your selected items before checkout
+                </p>
+            </div>
+        </section>
+
+        <!-- Cart Content -->
+        <section class="section">
+            <div class="container">
+                <div class="cart-container">
+                    <!-- Cart Items -->
+                    <div class="cart-items">
+                        <h2 style="margin-bottom: 1.5rem; color: var(--text-dark);">
+                            <span data-translate="cart">Cart Items</span>
+                            <span id="cart-count" style="color: var(--text-light); font-size: 1rem; font-weight: normal;"></span>
+                        </h2>
+                        
+                        <div id="cart-items-container">
+                            <!-- Cart items will be loaded dynamically -->
+                        </div>
+                        
+                        <div class="empty-cart" id="empty-cart" style="display: none;">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3 data-translate="cartEmpty">Your cart is empty</h3>
+                            <p>Add some books to get started!</p>
+                            <a href="boutique.html" class="btn" data-translate="shopNow">Shop Now</a>
+                        </div>
+                        
+                        <a href="boutique.html" class="continue-shopping">
+                            <i class="fas fa-arrow-left"></i>
+                            Continue Shopping
+                        </a>
+                    </div>
+                    
+                    <!-- Cart Summary -->
+                    <div class="cart-summary">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--text-dark);">Order Summary</h3>
+                        
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">0 FCFA</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Delivery:</span>
+                            <span id="delivery-fee">Free</span>
+                        </div>
+                        
+                        <div class="summary-row">
+                            <span>Tax:</span>
+                            <span id="tax">0 FCFA</span>
+                        </div>
+                        
+                        <div class="summary-row total">
+                            <span data-translate="total">Total:</span>
+                            <span id="total-amount" class="cart-total">0 FCFA</span>
+                        </div>
+                        
+                        <!-- Delivery Options -->
+                        <div class="delivery-options" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gray-medium);">
+                            <h4 style="color: var(--text-dark); margin-bottom: 1rem;">
+                                <i class="fas fa-truck"></i>
+                                Delivery Options
+                            </h4>
+                            <div class="option-group">
+                                <div class="option-item" data-option="standard" data-fee="0">
+                                    <input type="radio" id="standard-delivery" name="delivery" value="standard" checked>
+                                    <label for="standard-delivery">
+                                        <div class="option-content">
+                                            <div class="option-title">Standard Delivery</div>
+                                            <div class="option-subtitle">3-5 business days • Free</div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="option-item" data-option="express" data-fee="2000">
+                                    <input type="radio" id="express-delivery" name="delivery" value="express">
+                                    <label for="express-delivery">
+                                        <div class="option-content">
+                                            <div class="option-title">Express Delivery</div>
+                                            <div class="option-subtitle">Same day delivery within Bamenda • 2,000 FCFA</div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="option-item" data-option="pickup" data-fee="0">
+                                    <input type="radio" id="store-pickup" name="delivery" value="pickup">
+                                    <label for="store-pickup">
+                                        <div class="option-content">
+                                            <div class="option-title">Store Pickup</div>
+                                            <div class="option-subtitle">Ready in 2 hours • Free</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Methods -->
+                        <div class="payment-methods" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gray-medium);">
+                            <h4 style="color: var(--text-dark); margin-bottom: 1rem;">
+                                <i class="fas fa-credit-card"></i>
+                                Payment Method
+                            </h4>
+                            <div class="option-group">
+                                <div class="option-item" data-option="mobile-money">
+                                    <input type="radio" id="mobile-money" name="payment" value="mobile-money" checked>
+                                    <label for="mobile-money">
+                                        <div class="option-content">
+                                            <div class="option-title">Mobile Money</div>
+                                            <div class="option-subtitle">MTN/Orange Money</div>
+                                        </div>
+                                        <div class="option-icon">📱</div>
+                                    </label>
+                                </div>
+                                <div class="option-item" data-option="bank-transfer">
+                                    <input type="radio" id="bank-transfer" name="payment" value="bank-transfer">
+                                    <label for="bank-transfer">
+                                        <div class="option-content">
+                                            <div class="option-title">Bank Transfer</div>
+                                            <div class="option-subtitle">Direct bank transfer</div>
+                                        </div>
+                                        <div class="option-icon">🏦</div>
+                                    </label>
+                                </div>
+                                <div class="option-item" data-option="cash-on-delivery">
+                                    <input type="radio" id="cash-delivery" name="payment" value="cash-on-delivery">
+                                    <label for="cash-delivery">
+                                        <div class="option-content">
+                                            <div class="option-title">Cash on Delivery</div>
+                                            <div class="option-subtitle">Pay when you receive</div>
+                                        </div>
+                                        <div class="option-icon">💵</div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                        <button class="place-order-btn" onclick="placeOrder()" disabled>
+                            <i class="fas fa-shopping-bag"></i>
+                            <span>Place Order</span>
+                        </button>
+                        
+                        <div class="promo-code">
+                            <label style="font-weight: bold; color: var(--text-dark);">Promo Code:</label>
+                            <div class="promo-input">
+                                <input type="text" id="promo-code" placeholder="Enter promo code">
+                                <button class="promo-btn" onclick="applyPromoCode()">Apply</button>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--gray-medium);">
+                            <h4 style="color: var(--text-dark); margin-bottom: 1rem;">
+                                <i class="fas fa-shield-alt"></i>
+                                Secure Checkout
+                            </h4>
+                            <div style="display: flex; gap: 1rem; align-items: center; color: var(--text-light); font-size: 0.9rem;">
+                                <i class="fas fa-lock"></i>
+                                <span>SSL Encrypted</span>
+                            </div>
+                            <div style="display: flex; gap: 1rem; align-items: center; color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                                <i class="fas fa-truck"></i>
+                                <span>Free delivery in Bamenda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JOELKEVF BOOKSHOP</h3>
+                    <p>Your premier destination for quality books in Bamenda. We offer a wide selection of French and English books for all ages and academic levels.</p>
+                    
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="quickLinks">Quick Links</h3>
+                    <p><a href="index.html" data-translate="home">Home</a></p>
+                    <p><a href="boutique.html" data-translate="shop">Shop</a></p>
+                    <p><a href="a-propos.html" data-translate="about">About Us</a></p>
+                    <p><a href="contact.html" data-translate="contact">Contact</a></p>
+                    <p><a href="connexion.html" data-translate="login">Login</a></p>
+                    <p><a href="inscription.html" data-translate="register">Register</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <p><a href="boutique.html?category=textbooks" data-translate="textbooks">Textbooks</a></p>
+                    <p><a href="boutique.html?category=novels" data-translate="novels">Novels</a></p>
+                    <p><a href="boutique.html?category=academic" data-translate="academic">Academic Books</a></p>
+                    <p><a href="boutique.html?category=children" data-translate="children">Children Books</a></p>
+                    <p><a href="boutique.html?category=accessories" data-translate="accessories">Accessories</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="contactInfo">Contact Information</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="address">Commercial Avenue, Bamenda, Cameroon</span>
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-translate="whatsapp">WhatsApp</span>: +237 673 070 318
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        Email: joeldjumo@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Mon-Sat: 8:00 AM - 5:00 PM
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">&copy 2025 JOELKEVF BOOKSHOP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Interactive option highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle delivery option selection
+            const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+            const paymentOptions = document.querySelectorAll('input[name="payment"]');
+            
+            deliveryOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    // Remove selected class from all delivery options
+                    document.querySelectorAll('.delivery-options .option-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to current option
+                    this.closest('.option-item').classList.add('selected');
+                    
+                    // Update delivery fee
+                    const fee = parseInt(this.closest('.option-item').dataset.fee) || 0;
+                    document.getElementById('delivery-fee').textContent = fee > 0 ? fee.toLocaleString() + ' FCFA' : 'Free';
+                    
+                    // Recalculate total
+                    updateCartTotal();
+                });
+            });
+            
+            paymentOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    // Remove selected class from all payment options
+                    document.querySelectorAll('.payment-methods .option-item').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to current option
+                    this.closest('.option-item').classList.add('selected');
+                });
+            });
+            
+            // Set initial selected states
+            document.querySelector('input[name="delivery"]:checked').closest('.option-item').classList.add('selected');
+            document.querySelector('input[name="payment"]:checked').closest('.option-item').classList.add('selected');
+        });
+        
+        // Place order function
+        function placeOrder() {
+            // Check if user is logged in (simulate with localStorage)
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            
+            if (!isLoggedIn) {
+                // Redirect to register page if not logged in
+                alert('Please login or register to place your order.');
+                window.location.href = 'inscription.html';
+                return;
+            }
+            
+            // Get user information (simulate from localStorage)
+            const userInfo = {
+                name: localStorage.getItem('userName') || 'John Doe',
+                email: localStorage.getItem('userEmail') || 'john.doe@example.com',
+                phone: localStorage.getItem('userPhone') || '+237 673 070 318'
+            };
+            
+            // Get selected options
+            const selectedDelivery = document.querySelector('input[name="delivery"]:checked').value;
+            const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
+            
+            // Get cart items
+            const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (cartItems.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            // Generate receipt
+            generateReceipt(userInfo, cartItems, selectedDelivery, selectedPayment);
+        }
+        
+        // Generate receipt function
+        function generateReceipt(userInfo, cartItems, delivery, payment) {
+            const receiptWindow = window.open('', '_blank', 'width=800,height=600');
+            
+            const subtotal = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = document.querySelector('input[name="delivery"]:checked').closest('.option-item').dataset.fee || 0;
+            const total = subtotal + parseInt(deliveryFee);
+            
+            const receiptHTML = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Order Receipt - JOELKEVF BOOKSHOP</title>
+                    <style>
+                        body {
+                            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                            margin: 0;
+                            padding: 20px;
+                            background: #f1f8e9;
+                            color: #2e2e2e;
+                        }
+                        .receipt {
+                            max-width: 600px;
+                            margin: 0 auto;
+                            background: white;
+                            padding: 30px;
+                            border-radius: 15px;
+                            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                        }
+                        .header {
+                            text-align: center;
+                            border-bottom: 3px solid #2d7d32;
+                            padding-bottom: 20px;
+                            margin-bottom: 30px;
+                        }
+                        .logo {
+                            color: #2d7d32;
+                            font-size: 2rem;
+                            font-weight: bold;
+                            margin-bottom: 10px;
+                        }
+                        .receipt-title {
+                            color: #2d7d32;
+                            font-size: 1.5rem;
+                            margin: 20px 0;
+                        }
+                        .customer-info {
+                            background: #f1f8e9;
+                            padding: 15px;
+                            border-radius: 8px;
+                            margin-bottom: 20px;
+                        }
+                        .order-items {
+                            margin: 20px 0;
+                        }
+                        .item {
+                            display: flex;
+                            justify-content: space-between;
+                            padding: 10px 0;
+                            border-bottom: 1px solid #e0e0e0;
+                        }
+                        .total-section {
+                            background: #f1f8e9;
+                            padding: 15px;
+                            border-radius: 8px;
+                            margin-top: 20px;
+                        }
+                        .total-row {
+                            display: flex;
+                            justify-content: space-between;
+                            margin: 5px 0;
+                        }
+                        .total-final {
+                            font-weight: bold;
+                            font-size: 1.2rem;
+                            color: #2d7d32;
+                            border-top: 2px solid #2d7d32;
+                            padding-top: 10px;
+                            margin-top: 10px;
+                        }
+                        .order-details {
+                            margin: 20px 0;
+                            padding: 15px;
+                            background: #f9f9f9;
+                            border-radius: 8px;
+                        }
+                        .print-btn {
+                            background: #2d7d32;
+                            color: white;
+                            border: none;
+                            padding: 10px 20px;
+                            border-radius: 5px;
+                            cursor: pointer;
+                            margin: 20px 5px;
+                        }
+                        @media print {
+                            .print-btn { display: none; }
+                            body { background: white; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="receipt">
+                        <div class="header">
+                            <div class="logo">📚 JOELKEVF BOOKSHOP</div>
+                            <p>Commercial Avenue, Bamenda, Cameroon</p>
+                            <p>Phone: +237 673 070 318</p>
+                        </div>
+                        
+                        <h2 class="receipt-title">Order Receipt</h2>
+                        <p><strong>Order Date:</strong> ${new Date().toLocaleDateString()}</p>
+                        <p><strong>Order ID:</strong> JKB${Date.now()}</p>
+                        
+                        <div class="customer-info">
+                            <h3 style="color: #2d7d32; margin-top: 0;">Customer Information</h3>
+                            <p><strong>Name:</strong> ${userInfo.name}</p>
+                            <p><strong>Email:</strong> ${userInfo.email}</p>
+                            <p><strong>Phone:</strong> ${userInfo.phone}</p>
+                        </div>
+                        
+                        <div class="order-details">
+                            <h3 style="color: #2d7d32; margin-top: 0;">Order Details</h3>
+                            <p><strong>Delivery:</strong> ${delivery.charAt(0).toUpperCase() + delivery.slice(1).replace('-', ' ')}</p>
+                            <p><strong>Payment:</strong> ${payment.charAt(0).toUpperCase() + payment.slice(1).replace('-', ' ')}</p>
+                        </div>
+                        
+                        <div class="order-items">
+                            <h3 style="color: #2d7d32;">Order Items</h3>
+                            ${cartItems.map(item => `
+                                <div class="item">
+                                    <span>${item.title} (x${item.quantity})</span>
+                                    <span>${(item.price * item.quantity).toLocaleString()} FCFA</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="total-section">
+                            <div class="total-row">
+                                <span>Subtotal:</span>
+                                <span>${subtotal.toLocaleString()} FCFA</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Delivery:</span>
+                                <span>${parseInt(deliveryFee) > 0 ? parseInt(deliveryFee).toLocaleString() + ' FCFA' : 'Free'}</span>
+                            </div>
+                            <div class="total-row total-final">
+                                <span>Total:</span>
+                                <span>${total.toLocaleString()} FCFA</span>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="print-btn" onclick="window.print()">Print Receipt</button>
+                            <button class="print-btn" onclick="window.close()">Close</button>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                            <p>Thank you for shopping with JOELKEVF BOOKSHOP!</p>
+                            <p>For any inquiries, contact us at +237 673 070 318</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            receiptWindow.document.write(receiptHTML);
+            receiptWindow.document.close();
+            
+            // Clear cart after successful order
+            localStorage.removeItem('cart');
+            
+            // Show success message and redirect
+            setTimeout(() => {
+                alert('Order placed successfully! Your receipt has been generated.');
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+        
+        // Update cart total including delivery fee
+        function updateCartTotal() {
+            const cartItems = JSON.parse(localStorage.getItem('cart')) || [];
+            const subtotal = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = parseInt(document.querySelector('input[name="delivery"]:checked').closest('.option-item').dataset.fee) || 0;
+            const total = subtotal + deliveryFee;
+            
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' FCFA';
+            document.getElementById('total-amount').textContent = total.toLocaleString() + ' FCFA';
+            
+            // Enable/disable place order button
+            const placeOrderBtn = document.querySelector('.place-order-btn');
+            if (cartItems.length > 0) {
+                placeOrderBtn.disabled = false;
+            } else {
+                placeOrderBtn.disabled = true;
+            }
+        }
+    </script>
+    <script>
+        // Cart-specific functionality
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                const newQuantity = item.quantity + change;
+                if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartQuantity(productId, newQuantity);
+                }
+            }
+        }
+        
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showAlert('Your cart is empty!', 'error');
+                return;
+            }
+            
+            // Redirect to payment page
+            window.location.href = 'paiement.html';
+        }
+        
+        function applyPromoCode() {
+            const promoCode = document.getElementById('promo-code').value.trim();
+            
+            if (!promoCode) {
+                showAlert('Please enter a promo code', 'error');
+                return;
+            }
+            
+            // Simulate promo code validation
+            const validCodes = {
+                'WELCOME10': 0.1,
+                'STUDENT15': 0.15,
+                'BOOK20': 0.2
+            };
+            
+            if (validCodes[promoCode.toUpperCase()]) {
+                const discount = validCodes[promoCode.toUpperCase()];
+                showAlert(`Promo code applied! ${(discount * 100)}% discount`, 'success');
+                
+                // Apply discount (this would be handled by backend in real app)
+                updateCartSummary(discount);
+            } else {
+                showAlert('Invalid promo code', 'error');
+            }
+        }
+        
+        function updateCartSummary(discount = 0) {
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            const deliveryFee = subtotal > 50000 ? 0 : 2000; // Free delivery over 50,000 FCFA
+            const tax = 0; // No tax for now
+            const discountAmount = subtotal * discount;
+            const total = subtotal + deliveryFee + tax - discountAmount;
+            
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('delivery-fee').textContent = deliveryFee === 0 ? 'Free' : formatPrice(deliveryFee);
+            document.getElementById('tax').textContent = formatPrice(tax);
+            document.getElementById('total-amount').textContent = formatPrice(total);
+            
+            // Enable/disable checkout button
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            checkoutBtn.disabled = cart.length === 0;
+        }
+        
+        function loadCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartCount = document.getElementById('cart-count');
+            
+            if (cart.length === 0) {
+                container.style.display = 'none';
+                emptyCart.style.display = 'block';
+                cartCount.textContent = '';
+            } else {
+                container.style.display = 'block';
+                emptyCart.style.display = 'none';
+                cartCount.textContent = `(${cart.length} items)`;
+                
+                container.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="item-image"><img src="${item.image}" alt="${item.title}"></div>
+                        <div class="item-details">
+                            <h4>${item.title}</h4>
+                            <div class="item-price">${formatPrice(item.price)}</div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" class="quantity-input" value="${item.quantity}" 
+                                   min="1" data-product-id="${item.id}" readonly>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="item-total">${formatPrice(item.price * item.quantity)}</div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})" title="Remove item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+            
+            updateCartSummary();
+        }
+        
+        // Override the original cart update functions to refresh the display
+        const originalUpdateCartDisplay = window.updateCartDisplay;
+        window.updateCartDisplay = function() {
+            originalUpdateCartDisplay();
+            loadCartItems();
+        };
+        
+        // Load cart items on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCartItems();
+        });
+    </script>
+</body>
+</html>
+

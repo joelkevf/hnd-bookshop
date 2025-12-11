@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOELKEVF BOOKSHOP - Your Premier Bookstore in Bamenda</title>
+    <meta name="description" content="JOELKEVF BOOKSHOP - Premier destination for French and English books in Bamenda, Commercial Avenue. Quality textbooks, novels, and accessories.">
+    <meta name="keywords" content="bookshop, books, Bamenda, French books, English books, textbooks, novels, Commercial Avenue">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                JOELKEVF BOOKSHOP
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="boutique.html" data-translate="shop">Shop</a>
+                <a href="panier.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Cart</span>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" data-translate="contact">Contact</a>
+                <a href="a-propos.html" data-translate="about">About</a>
+                <a href="connexion.html" data-translate="login">Login</a>
+                <a href="admin.html" id="admin-btn" style="display: none;">Admin</a>
+            </nav>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 data-translate="welcome">Welcome to JOELKEVF BOOKSHOP</h1>
+                <p data-translate="subtitle">Your premier destination for French and English books in Bamenda</p>
+                <div class="hero-buttons">
+                    <a href="boutique.html" class="btn" data-translate="shopNow">Shop Now</a>
+                    <a href="a-propos.html" class="btn btn-secondary" data-translate="learnMore">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title" data-translate="featuredProducts">Featured Products</h2>
+                <div class="product-grid featured-products">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="boutique.html" class="btn">
+                        <span data-translate="shopNow">Shop Now</span>
+                        <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section features">
+            <div class="container">
+                <h2 class="section-title" data-translate="whyChooseUs">Why Choose Us</h2>
+                <div class="features-grid">
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="qualityBooks">Quality Books</h3>
+                        <p data-translate="qualityBooksDesc">Carefully selected books in French and English</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="fastDelivery">Fast Delivery</h3>
+                        <p data-translate="fastDeliveryDesc">Quick delivery throughout Bamenda and surrounding areas</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="expertAdvice">Expert Advice</h3>
+                        <p data-translate="expertAdviceDesc">Our team helps you find the perfect book</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="securePayment">Secure Payment</h3>
+                        <p data-translate="securePaymentDesc">Safe and reliable payment options</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Book Categories</h2>
+                <div class="features-grid">
+                    <a href="boutique.html?category=textbooks" class="feature-card fade-in" style="text-decoration: none; color: inherit;">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="textbooks">Textbooks</h3>
+                        <p>Academic books for all levels</p>
+                    </a>
+                    
+                    <a href="boutique.html?category=novels" class="feature-card fade-in" style="text-decoration: none; color: inherit;">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="novels">Novels</h3>
+                        <p>Fiction and literature</p>
+                    </a>
+                    
+                    <a href="boutique.html?category=children" class="feature-card fade-in" style="text-decoration: none; color: inherit;">
+                        <div class="feature-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="children">Children Books</h3>
+                        <p>Books for young readers</p>
+                    </a>
+                    
+                    <a href="boutique.html?category=accessories" class="feature-card fade-in" style="text-decoration: none; color: inherit;">
+                        <div class="feature-icon">
+                            <i class="fas fa-pen"></i>
+                        </div>
+                        <h3 class="feature-title" data-translate="accessories">Accessories</h3>
+                        <p>Notebooks, pens, and more</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA Section -->
+        <section class="section" style="background: var(--background-light);">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">Visit Our Store</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--text-light);">
+                    Located at Commercial Avenue, Bamenda, Cameroon
+                </p>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-green);"></i>
+                        <span>Commercial Avenue, Bamenda</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fab fa-whatsapp" style="color: var(--primary-green);"></i>
+                        <span>+237 673 070 318</span>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn">
+                        <i class="fas fa-envelope"></i>
+                        <span data-translate="contact">Contact Us</span>
+                    </a>
+                    <a href="https://wa.me/237673070318" class="btn" target="_blank"> <!-- rel="noopener" -->
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JOELKEVF BOOKSHOP</h3>
+                    <p>Your premier destination for quality books in Bamenda. We offer a wide selection of French and English books for all ages and academic levels.</p>
+                    
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="quickLinks">Quick Links</h3>
+                    <p><a href="index.html" data-translate="home">Home</a></p>
+                    <p><a href="boutique.html" data-translate="shop">Shop</a></p>
+                    <p><a href="a-propos.html" data-translate="about">About Us</a></p>
+                    <p><a href="contact.html" data-translate="contact">Contact</a></p>
+                    <p><a href="connexion.html" data-translate="login">Login</a></p>
+                    <p><a href="inscription.html" data-translate="register">Register</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <p><a href="boutique.html?category=textbooks" data-translate="textbooks">Textbooks</a></p>
+                    <p><a href="boutique.html?category=novels" data-translate="novels">Novels</a></p>
+                    <p><a href="boutique.html?category=academic" data-translate="academic">Academic Books</a></p>
+                    <p><a href="boutique.html?category=children" data-translate="children">Children Books</a></p>
+                    <p><a href="boutique.html?category=accessories" data-translate="accessories">Accessories</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="contactInfo">Contact Information</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="address">Commercial Avenue, Bamenda, Cameroon</span>
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-translate="whatsapp">WhatsApp</span>: +237 673 070 318
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        Email: joeldjumo@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Mon-Sat: 8:00 AM - 5:00 PM
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">&copy 2025 JOELKEVF BOOKSHOP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>
+

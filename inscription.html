@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Create your JOELKEVF BOOKSHOP account to enjoy personalized shopping experience and exclusive offers.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .register-container {
+            min-height: calc(100vh - 160px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background-light);
+            padding: 2rem 0;
+        }
+        
+        .register-card {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+            max-width: 500px;
+            width: 100%;
+            padding: 3rem;
+        }
+        
+        .register-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            text-align: center;
+        }
+        
+        .register-subtitle {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-input-group {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .form-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .register-btn {
+            width: 100%;
+            background: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1.5rem;
+        }
+        
+        .register-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+        
+        .register-btn:disabled {
+            background: var(--gray-medium);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .login-link {
+            text-align: center;
+            color: var(--text-light);
+        }
+        
+        .login-link a {
+            color: var(--primary-green);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .terms-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-green);
+        }
+        
+        .terms-checkbox label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .terms-checkbox a {
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+        
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .register-card {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                JOELKEVF BOOKSHOP
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="boutique.html" data-translate="shop">Shop</a>
+                <a href="panier.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Cart</span>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" data-translate="contact">Contact</a>
+                <a href="a-propos.html" data-translate="about">About</a>
+                <a href="connexion.html" data-translate="login">Login</a>
+            </nav>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="register-container">
+            <div class="register-card">
+                <h1 class="register-title">
+                    <i class="fas fa-user-plus"></i>
+                    <span data-translate="register">Create Account</span>
+                </h1>
+                <p class="register-subtitle">Join our community of book lovers</p>
+                
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <div class="form-input-group">
+                                <i class="fas fa-user form-icon"></i>
+                                <input type="text" class="form-input" name="firstName" required placeholder="First name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <div class="form-input-group">
+                                <i class="fas fa-user form-icon"></i>
+                                <input type="text" class="form-input" name="lastName" required placeholder="Last name">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="email">Email Address *</label>
+                        <div class="form-input-group">
+                            <i class="fas fa-envelope form-icon"></i>
+                            <input type="email" class="form-input" name="email" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <div class="form-input-group">
+                            <i class="fas fa-phone form-icon"></i>
+                            <input type="tel" class="form-input" name="phone" placeholder="+237 6XX XXX XXX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="password">Password *</label>
+                        <div class="form-input-group">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" class="form-input" name="password" id="password" required placeholder="Create a password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('password', 'password-eye')">
+                                <i class="fas fa-eye" id="password-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="confirmPassword">Confirm Password *</label>
+                        <div class="form-input-group">
+                            <i class="fas fa-lock form-icon"></i>
+                            <input type="password" class="form-input" name="confirmPassword" id="confirmPassword" required placeholder="Confirm your password">
+                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', 'confirm-eye')">
+                                <i class="fas fa-eye" id="confirm-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">
+                            I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="register-btn">
+                        <i class="fas fa-user-plus"></i>
+                        <span data-translate="register">Create Account</span>
+                    </button>
+                </form>
+                
+                <div class="login-link">
+                    Already have an account? <a href="connexion.html" data-translate="login">Sign in here</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JOELKEVF BOOKSHOP</h3>
+                    <p>Your premier destination for quality books in Bamenda. We offer a wide selection of French and English books for all ages and academic levels.</p>
+                 
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="quickLinks">Quick Links</h3>
+                    <p><a href="index.html" data-translate="home">Home</a></p>
+                    <p><a href="boutique.html" data-translate="shop">Shop</a></p>
+                    <p><a href="a-propos.html" data-translate="about">About Us</a></p>
+                    <p><a href="contact.html" data-translate="contact">Contact</a></p>
+                    <p><a href="connexion.html" data-translate="login">Login</a></p>
+                    <p><a href="inscription.html" data-translate="register">Register</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <p><a href="boutique.html?category=textbooks" data-translate="textbooks">Textbooks</a></p>
+                    <p><a href="boutique.html?category=novels" data-translate="novels">Novels</a></p>
+                    <p><a href="boutique.html?category=academic" data-translate="academic">Academic Books</a></p>
+                    <p><a href="boutique.html?category=children" data-translate="children">Children Books</a></p>
+                    <p><a href="boutique.html?category=accessories" data-translate="accessories">Accessories</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="contactInfo">Contact Information</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="address">Commercial Avenue, Bamenda, Cameroon</span>
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-translate="whatsapp">WhatsApp</span>: +237 673 070 318
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        Email:joeldjumo@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Mon-Sat: 8:00 AM - 5:00 PM
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">&copy 2025 JOELKEVF BOOKSHOP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        function togglePassword(inputId, eyeId) {
+            const passwordInput = document.getElementById(inputId);
+            const passwordEye = document.getElementById(eyeId);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordEye.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                passwordEye.className = 'fas fa-eye';
+            }
+        }
+        
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const password = formData.get('password');
+            const confirmPassword = formData.get('confirmPassword');
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Validate password strength
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters long!', 'error');
+                return;
+            }
+            
+            const submitBtn = event.target.querySelector('.register-btn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<div class="loading"></div> Creating Account...';
+            submitBtn.disabled = true;
+            
+            // Simulate registration process
+            setTimeout(() => {
+                const userData = {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    role: 'customer',
+                    registrationDate: new Date().toISOString()
+                };
+                
+                // Save user data
+                localStorage.setItem('user', JSON.stringify(userData));
+                
+                // Set user as logged in
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('loggedInUser', JSON.stringify(userData));
+                
+                showAlert('Account created successfully! Welcome to JOELKEVF BOOKSHOP!', 'success');
+                
+                // Check if user came from checkout
+                const checkoutRedirect = localStorage.getItem('checkoutRedirect');
+                if (checkoutRedirect === 'true') {
+                    localStorage.removeItem('checkoutRedirect');
+                    setTimeout(() => {
+                        window.location.href = 'paiement.html';
+                    }, 2000);
+                } else {
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+                
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - JOELKEVF BOOKSHOP</title>
+    <meta name="description" content="Browse our complete collection of French and English books, textbooks, novels, and accessories at JOELKEVF BOOKSHOP.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .shop-filters {
+            background: var(--background-light);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .filters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .clear-filters {
+            background: var(--text-light);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+        
+        .clear-filters:hover {
+            background: var(--primary-green);
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .products-count {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+        
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--gray-medium);
+            border-radius: 8px;
+            background: var(--white);
+            cursor: pointer;
+        }
+        
+        .no-products {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+        
+        .no-products i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--gray-medium);
+        }
+        
+        @media (max-width: 768px) {
+            .filters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-book"></i>
+                JOELKEVF BOOKSHOP
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="index.html" data-translate="home">Home</a>
+                <a href="boutique.html" data-translate="shop" style="background: rgba(255,255,255,0.2); border-radius: 5px;">Shop</a>
+                <a href="panier.html" class="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span data-translate="cart">Cart</span>
+                    <span class="cart-badge">0</span>
+                </a>
+                <a href="contact.html" data-translate="contact">Contact</a>
+                <a href="a-propos.html" data-translate="about">About</a>
+                <a href="connexion.html" data-translate="login">Login</a>
+            </nav>
+            
+            <div class="language-switcher">
+                <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+                <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <section class="section" style="padding: 2rem 0; background: var(--background-light);">
+            <div class="container">
+                <h1 class="section-title" data-translate="shop">Shop</h1>
+                <p style="text-align: center; color: var(--text-light); font-size: 1.1rem;">
+                    Discover our complete collection of books and accessories
+                </p>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="shop-filters">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label class="filter-label">Search</label>
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="search-input" class="search-input" placeholder="Search books...">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Category</label>
+                        <select id="category-filter" class="form-select">
+                            <option value="all">All Categories</option>
+                            <option value="textbooks" data-translate="textbooks">Textbooks</option>
+                            <option value="novels" data-translate="novels">Novels</option>
+                            <option value="academic" data-translate="academic">Academic Books</option>
+                            <option value="children" data-translate="children">Children Books</option>
+                            <option value="accessories" data-translate="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Language</label>
+                        <select id="language-filter" class="form-select">
+                            <option value="all">All Languages</option>
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                            <option value="both">Both</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select id="sort-select" class="form-select">
+                            <option value="name">Name A-Z</option>
+                            <option value="name-desc">Name Z-A</option>
+                            <option value="price">Price Low-High</option>
+                            <option value="price-desc">Price High-Low</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <button class="clear-filters" onclick="clearAllFilters()">
+                            <i class="fas fa-times"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="section">
+            <div class="container">
+                <div class="products-header">
+                    <div class="products-count">
+                        Showing <span id="products-count">0</span> products
+                    </div>
+                </div>
+                
+                <div class="product-grid" id="products-container">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+                
+                <div class="no-products" id="no-products" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No products found</h3>
+                    <p>Try adjusting your search criteria or browse all products.</p>
+                    <button class="btn" onclick="clearAllFilters()">Clear Filters</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JOELKEVF BOOKSHOP</h3>
+                    <p>Your premier destination for quality books in Bamenda. We offer a wide selection of French and English books for all ages and academic levels.</p>
+                 
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="quickLinks">Quick Links</h3>
+                    <p><a href="index.html" data-translate="home">Home</a></p>
+                    <p><a href="boutique.html" data-translate="shop">Shop</a></p>
+                    <p><a href="a-propos.html" data-translate="about">About Us</a></p>
+                    <p><a href="contact.html" data-translate="contact">Contact</a></p>
+                    <p><a href="connexion.html" data-translate="login">Login</a></p>
+                    <p><a href="inscription.html" data-translate="register">Register</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <p><a href="boutique.html?category=textbooks" data-translate="textbooks">Textbooks</a></p>
+                    <p><a href="boutique.html?category=novels" data-translate="novels">Novels</a></p>
+                    <p><a href="boutique.html?category=academic" data-translate="academic">Academic Books</a></p>
+                    <p><a href="boutique.html?category=children" data-translate="children">Children Books</a></p>
+                    <p><a href="boutique.html?category=accessories" data-translate="accessories">Accessories</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 data-translate="contactInfo">Contact Information</h3>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-translate="address">Commercial Avenue, Bamenda, Cameroon</span>
+                    </p>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <span data-translate="whatsapp">WhatsApp</span>: +237 673 070 318
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        Email: joeldjumo@gmail.com
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Mon-Sat: 8:00 AM - 5:00 PM
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-translate="copyright">&copy 2025 JOELKEVF BOOKSHOP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Additional shop-specific functionality
+        function clearAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('language-filter').value = 'all';
+            document.getElementById('sort-select').value = 'name';
+            filterProducts();
+        }
+        
+        // Handle URL parameters for direct category access
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+            
+            if (category) {
+                document.getElementById('category-filter').value = category;
+            }
+            
+            // Setup sort functionality
+            document.getElementById('sort-select').addEventListener('change', sortProducts);
+            
+            // Initial load
+            filterProducts();
+        });
+        
+        function sortProducts() {
+            const sortBy = document.getElementById('sort-select').value;
+            const container = document.getElementById('products-container');
+            const products = Array.from(container.children);
+            
+            products.sort((a, b) => {
+                const titleA = a.querySelector('.product-title').textContent;
+                const titleB = b.querySelector('.product-title').textContent;
+                const priceA = parseFloat(a.querySelector('.product-price').textContent.replace(/[^\d]/g, ''));
+                const priceB = parseFloat(b.querySelector('.product-price').textContent.replace(/[^\d]/g, ''));
+                
+                switch (sortBy) {
+                    case 'name':
+                        return titleA.localeCompare(titleB);
+                    case 'name-desc':
+                        return titleB.localeCompare(titleA);
+                    case 'price':
+                        return priceA - priceB;
+                    case 'price-desc':
+                        return priceB - priceA;
+                    default:
+                        return 0;
+                }
+            });
+            
+            // Re-append sorted products
+            products.forEach(product => container.appendChild(product));
+        }
+        
+        // Override the filterProducts function to include product count and no-products display
+        const originalFilterProducts = window.filterProducts || function() {};
+        
+        window.filterProducts = function() {
+            originalFilterProducts();
+            
+            // Update product count
+            const visibleProducts = document.querySelectorAll('.product-card:not([style*="display: none"])');
+            const count = visibleProducts.length;
+            document.getElementById('products-count').textContent = count;
+            
+            // Show/hide no products message
+            const noProductsDiv = document.getElementById('no-products');
+            const productsContainer = document.getElementById('products-container');
+            
+            if (count === 0) {
+                noProductsDiv.style.display = 'block';
+                productsContainer.style.display = 'none';
+            } else {
+                noProductsDiv.style.display = 'none';
+                productsContainer.style.display = 'grid';
+                sortProducts();
+            }
+        };
+    </script>
+</body>
+</html>
+
